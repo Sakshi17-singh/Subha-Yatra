@@ -1,7 +1,9 @@
-﻿# Database
+﻿
+# Database
 client-server/tourism.db
+client-server/app/instance/*.db
 
-# Dataset images (large local files, not for git)
+# Dataset images (stored outside Git)
 client-server/datasets/destination_images/
 client-server/datasets/hotel_images/
 client-server/datasets/restaurant_images/
@@ -10,12 +12,12 @@ client-server/datasets/uploads/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
 .Python
 
-# Virtual environment
+# Python virtual environments
 client-server/env/
 env/
 venv/
@@ -28,6 +30,13 @@ env*/
 node_modules/
 client/node_modules/
 
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+client/.env
+client-server/.env
+
 # IDE
 .vscode/
 .idea/
@@ -35,16 +44,3 @@ client/node_modules/
 # OS
 .DS_Store
 Thumbs.db
-
-# ENV
-.env
-client-server/.env
-client/.env
-
-# NODE_MODULE
-node_modules/
-client\node_modulesclient\node_modules
-node_modules\node\node_modules
-
-# SQLITE
-client-server/app/instance/*.db

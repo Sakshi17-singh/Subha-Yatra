@@ -8,7 +8,9 @@
  */
 
 // Root backend origin, e.g. "https://api.example.com" or "http://localhost:8000".
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+// Root backend URL
+export const API_URL =
+  import.meta.env.VITE_API_URL_BACKEND || 'https://subha-yatra-1.onrender.com';
 
 // Convenience base for endpoints under the "/api" prefix.
 // Honors the legacy `VITE_API_BASE_URL` override when present for backward
