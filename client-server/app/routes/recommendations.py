@@ -385,7 +385,7 @@ def get_recommendation(recommendation_id):
     """Get a specific recommendation by ID"""
     
     try:
-        recommendation = db.query(Recommendation).filter(
+        recommendation = db.session.query(Recommendation).filter(
             Recommendation.id == recommendation_id
         ).first()
         
@@ -394,7 +394,7 @@ def get_recommendation(recommendation_id):
         
         # Get recommended places
         place_ids = json.loads(recommendation.recommended_places)
-        places = db.query(Place).filter(Place.id.in_(place_ids)).all()
+        places = db.session.query(Place).filter(Place.id.in_(place_ids)).all()
         
         # Format response
         recommended_places = []
@@ -428,8 +428,6 @@ def get_recommendation(recommendation_id):
     except Exception as e:
         print(f"Error getting recommendation: {str(e)}")
         return jsonify({'error': str(e)}), 500
-    finally:
-        db.close()
 
 
 @recommendations_bp.route('/recommendations/user/<user_id>', methods=['GET'])
@@ -437,8 +435,8 @@ def get_user_recommendations(user_id):
     """Get all recommendations for a specific user"""
     
     try:
-        recommendations = db.query(Recommendation).filter(
-            Recommendation.user_id == user_id
+        recommendations = db.session.query(Recommendation).filter(
+            Recommendation.clerk_id == user_id
         ).order_by(Recommendation.created_at.desc()).all()
         
         result = []
@@ -461,8 +459,6 @@ def get_user_recommendations(user_id):
     except Exception as e:
         print(f"Error getting user recommendations: {str(e)}")
         return jsonify({'error': str(e)}), 500
-    finally:
-        db.close()
 
 
 @recommendations_bp.route('/recommendations/stats', methods=['GET'])
@@ -470,17 +466,17 @@ def get_recommendation_stats():
     """Get statistics about recommendations"""
     
     try:
-        total_recommendations = db.query(Recommendation).count()
+        total_recommendations = db.session.query(Recommendation).count()
         
         # Get popular trip types
         from sqlalchemy import func
-        trip_types = db.query(
+        trip_types = db.session.query(
             Recommendation.trip_type,
             func.count(Recommendation.id).label('count')
         ).group_by(Recommendation.trip_type).all()
         
         # Get popular durations
-        durations = db.query(
+        durations = db.session.query(
             Recommendation.trip_duration,
             func.count(Recommendation.id).label('count')
         ).group_by(Recommendation.trip_duration).all()
@@ -497,5 +493,3 @@ def get_recommendation_stats():
     except Exception as e:
         print(f"Error getting stats: {str(e)}")
         return jsonify({'error': str(e)}), 500
-    finally:
-        db.close()

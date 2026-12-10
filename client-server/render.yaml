@@ -7,7 +7,7 @@ services:
     runtime: python
     plan: free
     rootDir: client-server
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.txt && python maintenance/seed_db.py
     startCommand: gunicorn "app.app:create_app()" --bind 0.0.0.0:$PORT --workers 2 --timeout 120
     envVars:
       # Flask runs without debug in production (create_app does not enable it;
