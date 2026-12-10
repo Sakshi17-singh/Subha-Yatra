@@ -43,6 +43,8 @@ def create_app():
         "http://127.0.0.1:5173",
         "http://127.0.0.1:5174",
         "https://roamiowanderly.vercel.app",
+        "https://subha-yatra-7kvo7j1j2-sakshi-1066.vercel.app",
+        "https://subha-yatra.vercel.app",
     ]
 
     extra_origins = [

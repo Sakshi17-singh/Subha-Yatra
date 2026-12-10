@@ -13,7 +13,7 @@ services:
       # Flask runs without debug in production (create_app does not enable it;
       # gunicorn serves the WSGI app directly, not app.run()).
       - key: CORS_ORIGINS
-        value: https://roamiowanderly.vercel.app
+        value: https://roamiowanderly.vercel.app,https://subha-yatra-7kvo7j1j2-sakshi-1066.vercel.app,https://subha-yatra.vercel.app
       # Set these in the Render dashboard (do NOT commit real values):
       #   JWT_SECRET_KEY     - a strong random string
       #   COHERE_API_KEY     - backend Cohere key (chat proxy)
