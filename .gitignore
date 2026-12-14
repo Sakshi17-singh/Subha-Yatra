@@ -1,6 +1,6 @@
 ﻿
-# Database
-client-server/tourism.db
+# Database (committed for production seeding)
+# client-server/tourism.db
 client-server/app/instance/*.db
 
 # Dataset images (stored outside Git)
